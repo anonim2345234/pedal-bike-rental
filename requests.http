@@ -1,0 +1,67 @@
+@baseUrl = http://localhost:3000
+
+### Главная страница
+GET {{baseUrl}}/
+
+### Все велосипеды
+GET {{baseUrl}}/bikes
+
+### Фильтр по типу
+GET {{baseUrl}}/bikes?type=mountain
+
+### Велосипед по ID
+GET {{baseUrl}}/bikes/1
+
+### Создание заявки — успешный запрос
+POST {{baseUrl}}/rentals
+Content-Type: application/json
+
+{
+  "customerName": "Иван",
+  "bikeId": 1,
+  "hourCount": 4,
+  "isWeekend": false,
+  "helmet": true
+}
+
+### Проверка заявок
+GET {{baseUrl}}/rentals
+
+### Ошибка: имя слишком короткое
+POST {{baseUrl}}/rentals
+Content-Type: application/json
+
+{
+  "customerName": "Я",
+  "bikeId": 3,
+  "hourCount": 2,
+  "isWeekend": false,
+  "helmet": false
+}
+
+### Ошибка: неверное количество часов
+POST {{baseUrl}}/rentals
+Content-Type: application/json
+
+{
+  "customerName": "Анна",
+  "bikeId": 3,
+  "hourCount": 10,
+  "isWeekend": false,
+  "helmet": false
+}
+
+### Ошибка: велосипед не существует
+POST {{baseUrl}}/rentals
+Content-Type: application/json
+
+{
+  "customerName": "Анна",
+  "bikeId": 99,
+  "hourCount": 2,
+  "isWeekend": false,
+  "helmet": false
+}
+
+### Неизвестный маршрут
+GET {{baseUrl}}/unknown
