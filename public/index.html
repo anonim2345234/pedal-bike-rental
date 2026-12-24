@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Педаль — прокат велосипедов</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="header">
+    <a class="logo" href="/">ПЕДАЛЬ<span>.</span></a>
+    <span class="header-note">Прокат велосипедов</span>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <p class="eyebrow">ГОРОД · ПРИРОДА · ДВИЖЕНИЕ</p>
+      <h1>Выбирай свой<br><span>маршрут.</span></h1>
+      <p class="intro-text">Подберите велосипед и отправляйтесь навстречу новым впечатлениям.</p>
+    </section>
+
+    <section class="catalog">
+      <div class="section-heading">
+        <div><p class="eyebrow">НАШ ПАРК</p><h2>Велосипеды</h2></div>
+        <select id="typeFilter" aria-label="Тип велосипеда">
+          <option value="">Все велосипеды</option>
+          <option value="city">Городские</option>
+          <option value="mountain">Горные</option>
+          <option value="kids">Детские</option>
+        </select>
+      </div>
+      <div id="bikeList" class="bike-grid"></div>
+    </section>
+
+    <section class="booking">
+      <div>
+        <p class="eyebrow">БЫСТРОЕ БРОНИРОВАНИЕ</p>
+        <h2>Забронировать<br>велосипед</h2>
+        <p class="muted">Заполните форму. Заявка сохранится на сервере.</p>
+      </div>
+      <form id="rentalForm">
+        <label>Ваше имя<input name="customerName" minlength="2" required placeholder="Например, Иван"></label>
+        <label>Велосипед<select name="bikeId" id="bikeSelect" required></select></label>
+        <label>Количество часов<input name="hourCount" type="number" min="1" max="8" value="2" required></label>
+        <label class="check"><input name="isWeekend" type="checkbox"> Бронирование в выходной (+100 ₽)</label>
+        <label class="check"><input name="helmet" type="checkbox"> Нужен шлем (+50 ₽)</label>
+        <button type="submit">Оформить заявку</button>
+        <p id="message" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>© 2026 ПЕДАЛЬ · Учебный проект</footer>
+  <script src="/app.js"></script>
+</body>
+</html>
