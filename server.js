@@ -20,13 +20,23 @@ function saveJson(filePath, data) {
   fs.writeFileSync(filePath, JSON.stringify(data, null, 2), "utf8");
 }
 
+function getBikesWithAvailability() {
+  const bikes = readJson(bikesPath);
+  const rentals = readJson(rentalsPath);
+
+  return bikes.map((bike) => ({
+    ...bike,
+    isFree: bike.isFree && !rentals.some((rental) => rental.bikeId === bike.id)
+  }));
+}
+
 app.use((req, res, next) => {
   console.log(`${new Date().toLocaleString("ru-RU")} ${req.method} ${req.url}`);
   next();
 });
 
 app.get("/bikes", (req, res) => {
-  let bikes = readJson(bikesPath);
+  let bikes = getBikesWithAvailability();
   if (req.query.type) {
     bikes = bikes.filter((bike) => bike.type === req.query.type);
   }
@@ -34,7 +44,7 @@ app.get("/bikes", (req, res) => {
 });
 
 app.get("/bikes/:id", (req, res) => {
-  const bike = readJson(bikesPath).find((item) => item.id === Number(req.params.id));
+  const bike = getBikesWithAvailability().find((item) => item.id === Number(req.params.id));
   if (!bike) {
     return res.status(404).json({ message: "Велосипед не найден" });
   }
