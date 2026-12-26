@@ -56,16 +56,16 @@
 
 <section class="booking-section section-wrap" id="booking"><div class="booking-intro"><p class="eyebrow">ТВОЯ ПОЕЗДКА НАЧИНАЕТСЯ ЗДЕСЬ</p><h2>Готов?<br><span>Тогда поехали.</span></h2><p>Заполни короткую форму — и заявка появится в системе проката.</p><div class="booking-note"><b>✳</b> Стоимость рассчитывается автоматически по правилам проката.</div></div>
   <form id="rentalForm" class="booking-form"><div class="form-title"><span>ФОРМА БРОНИРОВАНИЯ</span><span>01 — 04</span></div>
-    <label>Твоё имя<input name="customerName" minlength="2" maxlength="60" required placeholder="Например, Иван"></label>
+    <label>Твоё имя<input name="customerName" minlength="2" maxlength="40" required placeholder="Например, Иван"></label>
     <label>Выбери велосипед<select name="bikeId" id="bikeSelect" required></select></label>
     <label>Количество часов<input name="hourCount" id="hourCount" type="number" min="1" max="8" value="2" required></label>
     <div class="form-options"><label class="check-option"><input name="isWeekend" id="isWeekend" type="checkbox"><span>Выходной день <b>+100 ₽</b></span></label><label class="check-option"><input name="helmet" id="helmet" type="checkbox"><span>Добавить шлем <b>+50 ₽</b></span></label></div>
     <div class="price-estimate"><span>Предварительная стоимость</span><strong id="priceEstimate">—</strong></div>
-    <button class="button button-dark submit-button" type="submit" id="submitButton">Отправить заявку <b>→</b></button><p id="message" class="form-message" role="status" aria-live="polite"></p><p class="form-caption">Это учебная заявка на сервер проката.</p>
+    <button class="button button-dark submit-button" type="submit" id="submitButton">Отправить заявку <b>→</b></button><p id="message" class="form-message" role="status" aria-live="polite"></p><p class="form-caption">Заявка отправляется на сервер проката.</p>
   </form>
 </section>
 </main>
-<footer class="site-footer"><div class="footer-top"><a class="logo" href="#home">ПЕДАЛЬ<span>.</span></a><p>Больше движения — больше жизни.</p><a href="#home">Наверх ↑</a></div><div class="footer-bottom"><span>© 2026 ПЕДАЛЬ · Учебный проект</span><span>Сделано для тех, кто любит движение</span></div></footer>
+<footer class="site-footer"><div class="footer-top"><a class="logo" href="#home">ПЕДАЛЬ<span>.</span></a><p>Больше движения — больше жизни.</p><a href="#home">Наверх ↑</a></div><div class="footer-bottom"><span>© 2026 ПЕДАЛЬ</span><span>Сделано для тех, кто любит движение</span></div></footer>
 <script src="/app.js"></script>
 </body>
 </html>
