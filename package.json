@@ -5,7 +5,6 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "dev": "node --watch server.js",
     "start:http": "node server-http.js"
   },
   "dependencies": {
