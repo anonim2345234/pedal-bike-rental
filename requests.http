@@ -1,57 +1,48 @@
 @baseUrl = http://localhost:3000
 
-### Главная страница
+### 1. Главная страница
 GET {{baseUrl}}/
 
-### Все велосипеды
+### 2. Все велосипеды
 GET {{baseUrl}}/bikes
 
-### Фильтр по типу
-GET {{baseUrl}}/bikes?type=mountain
-
-### Велосипед по ID
-GET {{baseUrl}}/bikes/1
-
-### Создание заявки — успешный запрос
+### 3. Создание заявки
 POST {{baseUrl}}/rentals
 Content-Type: application/json
 
 {
   "customerName": "Иван",
-  "bikeId": 1,
+  "bikeId": 3,
   "hourCount": 4,
   "isWeekend": false,
   "helmet": true
 }
 
-### Проверка заявок
-GET {{baseUrl}}/rentals
-
-### Ошибка: имя слишком короткое
+### 4. Ошибка: имя короче 2 символов
 POST {{baseUrl}}/rentals
 Content-Type: application/json
 
 {
   "customerName": "Я",
-  "bikeId": 3,
+  "bikeId": 4,
   "hourCount": 2,
   "isWeekend": false,
   "helmet": false
 }
 
-### Ошибка: неверное количество часов
+### 5. Ошибка: неверное количество часов
 POST {{baseUrl}}/rentals
 Content-Type: application/json
 
 {
   "customerName": "Анна",
-  "bikeId": 3,
+  "bikeId": 4,
   "hourCount": 10,
   "isWeekend": false,
   "helmet": false
 }
 
-### Ошибка: велосипед не существует
+### 6. Ошибка: велосипед не существует
 POST {{baseUrl}}/rentals
 Content-Type: application/json
 
@@ -63,5 +54,11 @@ Content-Type: application/json
   "helmet": false
 }
 
-### Неизвестный маршрут
+### 7. Велосипеды по типу
+GET {{baseUrl}}/bikes?type=mountain
+
+### 8. Все заявки
+GET {{baseUrl}}/rentals
+
+### 9. Неизвестный маршрут
 GET {{baseUrl}}/unknown
