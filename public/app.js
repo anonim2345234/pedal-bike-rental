@@ -45,9 +45,23 @@ async function loadBikes() {
   bikeList.innerHTML = '<p class="empty-state">Загружаем велосипеды...</p>';
   try {
     const type = typeFilter.value;
-    const response = await fetch(type ? "/bikes?type=" + encodeURIComponent(type) : "/bikes");
-    if (!response.ok) throw new Error("Не удалось получить каталог");
-    const bikes = await response.json();
+    let bikes;
+
+    if (window.location.protocol === "file:") {
+      bikes = [
+        { id: 1, name: "Городской Сити", type: "city", price: 150, isFree: true },
+        { id: 2, name: "Городской Комфорт", type: "city", price: 200, isFree: false },
+        { id: 3, name: "Горный Trail", type: "mountain", price: 250, isFree: true },
+        { id: 4, name: "Горный Pro", type: "mountain", price: 250, isFree: true },
+        { id: 5, name: "Детский Junior", type: "kids", price: 100, isFree: false },
+        { id: 6, name: "Детский Mini", type: "kids", price: 80, isFree: true }
+      ];
+      if (type) bikes = bikes.filter((bike) => bike.type === type);
+    } else {
+      const response = await fetch(type ? "/bikes?type=" + encodeURIComponent(type) : "/bikes");
+      if (!response.ok) throw new Error("Не удалось получить каталог");
+      bikes = await response.json();
+    }
     availableBikes = bikes;
     bikeList.innerHTML = "";
     bikeSelect.innerHTML = "";
@@ -128,6 +142,11 @@ document.querySelectorAll(".main-nav a").forEach((link) => link.addEventListener
 rentalForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   message.textContent = "";
+  if (window.location.protocol === "file:") {
+    message.textContent = "Для отправки заявки откройте сайт через сервер проката.";
+    message.classList.add("error");
+    return;
+  }
   message.classList.remove("error");
   const formData = new FormData(rentalForm);
   const data = {
