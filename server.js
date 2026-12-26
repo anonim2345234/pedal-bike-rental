@@ -10,7 +10,6 @@ const bikesPath = path.join(__dirname, "data", "bikes.json");
 const rentalsPath = path.join(__dirname, "data", "rentals.json");
 
 app.use(express.json());
-app.use(express.static(path.join(__dirname, "public")));
 
 function readJson(filePath) {
   return JSON.parse(fs.readFileSync(filePath, "utf8"));
@@ -35,6 +34,12 @@ app.use((req, res, next) => {
   next();
 });
 
+app.get("/", (req, res) => {
+  res.sendFile(path.join(__dirname, "public", "index.html"));
+});
+
+app.use(express.static(path.join(__dirname, "public")));
+
 app.get("/bikes", (req, res) => {
   let bikes = getBikesWithAvailability();
   if (req.query.type) {
@@ -58,8 +63,8 @@ app.get("/rentals", (req, res) => {
 app.post("/rentals", (req, res) => {
   const { customerName, bikeId, hourCount, isWeekend = false, helmet = false } = req.body || {};
 
-  if (typeof customerName !== "string" || customerName.trim().length < 2) {
-    return res.status(400).json({ message: "Укажите имя клиента (не короче 2 символов)" });
+  if (typeof customerName !== "string" || customerName.trim().length < 2 || customerName.trim().length > 40) {
+    return res.status(400).json({ message: "Имя должно содержать от 2 до 40 символов" });
   }
 
   if (!Number.isInteger(bikeId) || bikeId < 1) {
