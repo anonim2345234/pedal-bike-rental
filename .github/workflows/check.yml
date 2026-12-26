@@ -40,5 +40,5 @@ jobs:
           curl -fsS "http://127.0.0.1:3000/bikes?type=mountain" | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const a=JSON.parse(s);if(a.length!==2||a.some(b=>b.type!=='mountain'))process.exit(1)})"
           curl -fsS http://127.0.0.1:3000/bikes/1 >/dev/null
           curl -fsS -X POST http://127.0.0.1:3000/rentals -H "Content-Type: application/json" -d '{"customerName":"Тест","bikeId":3,"hourCount":4,"isWeekend":false,"helmet":true}' >/tmp/pedal-rental.json
-          grep -q '"totalPrice": 850' /tmp/pedal-rental.json
-          curl -fsS http://127.0.0.1:3000/rentals | grep -q '"customerName": "Тест"'
+          grep -q '"totalPrice":850' /tmp/pedal-rental.json
+          curl -fsS http://127.0.0.1:3000/rentals | grep -q '"customerName":"Тест"'
