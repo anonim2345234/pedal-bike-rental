@@ -26,19 +26,28 @@ jobs:
         run: |
           node server.js > /tmp/pedal-server.log 2>&1 &
           SERVER_PID=$!
-          trap 'kill $SERVER_PID 2>/dev/null || true' EXIT
-          for attempt in $(seq 1 20); do
-            if curl -fsS http://127.0.0.1:3000/ >/tmp/pedal-home.html; then
+          trap 'kill $SERVER_PID 2>/dev/null || true; echo "--- Лог сервера ---"; cat /tmp/pedal-server.log' EXIT
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:3000/ >/tmp/pedal-home.html 2>/dev/null; then
               break
             fi
             sleep 1
           done
+          kill -0 $SERVER_PID
           grep -q "Твой город" /tmp/pedal-home.html
+          echo "Главная страница: OK"
           curl -fsS http://127.0.0.1:3000/style.css >/dev/null
+          echo "CSS: OK"
           curl -fsS http://127.0.0.1:3000/app.js >/dev/null
+          echo "JavaScript: OK"
           curl -fsS http://127.0.0.1:3000/bikes | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const a=JSON.parse(s);if(a.length!==6)process.exit(1)})"
+          echo "GET /bikes: OK"
           curl -fsS "http://127.0.0.1:3000/bikes?type=mountain" | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const a=JSON.parse(s);if(a.length!==2||a.some(b=>b.type!=='mountain'))process.exit(1)})"
+          echo "Фильтр велосипедов: OK"
           curl -fsS http://127.0.0.1:3000/bikes/1 >/dev/null
+          echo "GET /bikes/1: OK"
           curl -fsS -X POST http://127.0.0.1:3000/rentals -H "Content-Type: application/json" -d '{"customerName":"Тест","bikeId":3,"hourCount":4,"isWeekend":false,"helmet":true}' >/tmp/pedal-rental.json
           grep -q '"totalPrice":850' /tmp/pedal-rental.json
+          echo "POST /rentals и расчёт стоимости: OK"
           curl -fsS http://127.0.0.1:3000/rentals | grep -q '"customerName":"Тест"'
+          echo "GET /rentals: OK"
